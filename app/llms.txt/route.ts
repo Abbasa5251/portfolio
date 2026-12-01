@@ -1,3 +1,4 @@
+import { caseStudyForProject } from "@/lib/case-studies";
 import { projects, youtubeVideos } from "@/lib/data";
 import {
   faqs,
@@ -39,14 +40,18 @@ function buildDocument() {
   out.push("");
   out.push(`- Website: ${site.siteUrl}`);
   out.push(`- Location: ${site.location} (${site.availability.toLowerCase()})`);
-  out.push(`- Status: ${site.openToWork ? site.openToWorkLabel : "Not taking new work at the moment"}`);
+  out.push(
+    `- Status: ${site.openToWork ? site.openToWorkLabel : "Not taking new work at the moment"}`,
+  );
   out.push(`- Last updated: ${site.contentUpdatedAt}`);
   out.push("");
 
   out.push("## Services");
   out.push("");
   for (const s of services) {
-    out.push(`- **${s.title}**: ${s.description} Deliverables: ${s.deliverables.join(", ")}.`);
+    out.push(
+      `- **${s.title}**: ${s.description} Deliverables: ${s.deliverables.join(", ")}.`,
+    );
   }
   out.push("");
 
@@ -61,10 +66,12 @@ function buildDocument() {
   out.push("");
   for (const p of projects) {
     const url = p.liveUrl || p.githubUrl;
+    const study = caseStudyForProject(p.id);
     const name = url ? `[${p.title}](${url})` : p.title;
     out.push(
       line(
         `- ${name} (${p.category}${p.status ? `, ${p.status}` : ""}): ${p.description} Built with ${p.tech.join(", ")}.`,
+        study && ` Case study: ${site.siteUrl}/work/${study.slug}.`,
         p.storeUrl && ` Google Play: ${p.storeUrl}.`,
         p.githubUrl && p.githubUrl !== url && ` Source: ${p.githubUrl}.`,
       ),

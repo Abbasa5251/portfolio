@@ -4,7 +4,6 @@ import { Outfit, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { ThemeProvider } from "@/components/theme-provider";
-import { homePageSchema } from "@/lib/structured-data";
 import { site } from "@/lib/site-config";
 
 /** Display: geometric with soft terminals — friendly without being childish. */
@@ -125,12 +124,6 @@ export default function RootLayout({
 
           <Toaster position="bottom-right" />
         </ThemeProvider>
-
-        {/* Structured data — see lib/structured-data.ts for what it declares. */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(homePageSchema()) }}
-        />
       </body>
     </html>
   );

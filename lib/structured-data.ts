@@ -1,4 +1,6 @@
+import { caseStudyForProject, type CaseStudy } from "@/lib/case-studies";
 import { projects } from "@/lib/data";
+import type { Project } from "@/lib/types";
 import { faqs, services, site, socials } from "@/lib/site-config";
 
 /**
@@ -172,10 +174,17 @@ export function homePageSchema() {
           const preview = project.image || project.phoneScreens?.[1]?.src;
           /* Client work ships with neither a public build nor a public repo, and
              a ListItem with `url: null` is worse than one with no url at all. */
-          const url = project.liveUrl || project.githubUrl;
-          const sameAs = [project.storeUrl, project.githubUrl].filter(
-            (u): u is string => Boolean(u) && u !== url,
-          );
+          /* A case study, when there is one, is the on-site page about this
+             work, so it outranks the external links as the item's url. */
+          const study = caseStudyForProject(project.id);
+          const url = study
+            ? `${site.siteUrl}/work/${study.slug}`
+            : project.liveUrl || project.githubUrl;
+          const sameAs = [
+            project.liveUrl,
+            project.storeUrl,
+            project.githubUrl,
+          ].filter((u): u is string => Boolean(u) && u !== url);
 
           return {
             "@type": "ListItem",
@@ -200,6 +209,77 @@ export function homePageSchema() {
             },
           };
         }),
+      },
+    ],
+  };
+}
+
+/**
+ * JSON-LD for a /work/[slug] case study: the write-up as an Article about the
+ * project, plus the breadcrumb trail Google shows in place of the bare URL.
+ * Author and publisher point at the Person declared on the home page by @id,
+ * so the two pages describe one entity rather than two people with one name.
+ */
+export function caseStudySchema(study: CaseStudy, project: Project) {
+  const url = `${site.siteUrl}/work/${study.slug}`;
+  const projectLinks = [
+    project.liveUrl,
+    project.storeUrl,
+    project.githubUrl,
+  ].filter((u): u is string => Boolean(u));
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      /* Google resolves @id references within one page only, so the Person
+         is restated here in brief; the @id ties it to the full entry on the
+         home page for engines that do join across pages. */
+      {
+        "@type": "Person",
+        "@id": PERSON_ID,
+        name: site.name,
+        url: site.siteUrl,
+        jobTitle: site.role,
+        sameAs: sameAs(),
+      },
+      {
+        "@type": "Article",
+        "@id": `${url}#article`,
+        headline: study.headline,
+        description: study.metaDescription,
+        url,
+        mainEntityOfPage: url,
+        inLanguage: "en",
+        dateModified: study.updatedAt,
+        image: project.phoneScreens
+          ? project.phoneScreens.map((s) => `${site.siteUrl}${s.src}`)
+          : `${site.siteUrl}${project.image}`,
+        author: { "@id": PERSON_ID },
+        publisher: { "@id": PERSON_ID },
+        isPartOf: { "@id": SITE_ID },
+        about: {
+          "@type": "CreativeWork",
+          name: project.title,
+          genre: project.category,
+          keywords: project.tech.join(", "),
+          ...(project.status ? { creativeWorkStatus: project.status } : {}),
+          ...(projectLinks.length ? { sameAs: projectLinks } : {}),
+          author: { "@id": PERSON_ID },
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: site.siteUrl,
+          },
+          /* No "Work" crumb: it would be /#work, and a fragment is not a
+             separate URL a breadcrumb can point at. */
+          { "@type": "ListItem", position: 2, name: project.title, item: url },
+        ],
       },
     ],
   };

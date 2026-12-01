@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { caseStudies } from "@/lib/case-studies";
 import { site } from "@/lib/site-config";
 
 /**
@@ -16,6 +17,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
+    ...caseStudies.map((study) => ({
+      url: `${site.siteUrl}/work/${study.slug}`,
+      lastModified: new Date(study.updatedAt),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
     {
       /* Listed on purpose rather than left to be discovered. A crawler — and a
          Safe Browsing reviewer — should be able to find the privacy policy

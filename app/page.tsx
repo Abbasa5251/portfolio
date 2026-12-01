@@ -11,6 +11,7 @@ import { Contact } from "@/components/contact";
 import { SiteFooter } from "@/components/site-footer";
 import { SectionWave } from "@/components/section-wave";
 import { visibleTestimonials } from "@/lib/site-config";
+import { homePageSchema } from "@/lib/structured-data";
 
 /**
  * Section order is a deliberate funnel:
@@ -65,6 +66,16 @@ export default function HomePage() {
       </main>
 
       <SiteFooter />
+
+      {/* Home-page structured data lives here, not in the root layout. It
+          includes FAQPage and WebPage entries that describe this page only;
+          emitted from the layout it would also land on /privacy and every
+          case study, where the FAQ isn't visible — markup for content a page
+          doesn't show is against Google's structured-data guidelines. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homePageSchema()) }}
+      />
     </>
   );
 }
