@@ -62,7 +62,13 @@ function buildDocument() {
   for (const p of projects) {
     const url = p.liveUrl || p.githubUrl;
     const name = url ? `[${p.title}](${url})` : p.title;
-    out.push(line(`- ${name} (${p.category}): ${p.description} Built with ${p.tech.join(", ")}.`));
+    out.push(
+      line(
+        `- ${name} (${p.category}${p.status ? `, ${p.status}` : ""}): ${p.description} Built with ${p.tech.join(", ")}.`,
+        p.storeUrl && ` Google Play: ${p.storeUrl}.`,
+        p.githubUrl && p.githubUrl !== url && ` Source: ${p.githubUrl}.`,
+      ),
+    );
   }
   out.push("");
 

@@ -52,7 +52,7 @@ export const site = {
    * the page changed when it did not, and they learn to discount the signal.
    * Bump this when the page content actually changes.
    */
-  contentUpdatedAt: "2026-09-08",
+  contentUpdatedAt: "2026-12-01",
 
   /**
    * One self-contained paragraph that answers "who is this and what do they

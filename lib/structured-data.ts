@@ -173,6 +173,9 @@ export function homePageSchema() {
           /* Client work ships with neither a public build nor a public repo, and
              a ListItem with `url: null` is worse than one with no url at all. */
           const url = project.liveUrl || project.githubUrl;
+          const sameAs = [project.storeUrl, project.githubUrl].filter(
+            (u): u is string => Boolean(u) && u !== url,
+          );
 
           return {
             "@type": "ListItem",
@@ -184,6 +187,10 @@ export function homePageSchema() {
               genre: project.category,
               keywords: project.tech.join(", "),
               ...(url ? { url } : {}),
+              /* The store listing and public repo are the same work seen from
+                 elsewhere — linking them helps engines join the entities. */
+              ...(sameAs.length ? { sameAs } : {}),
+              ...(project.status ? { creativeWorkStatus: project.status } : {}),
               ...(preview ? { image: `${site.siteUrl}${preview}` } : {}),
               author: { "@id": PERSON_ID },
               /* No `offers`. It used to declare price 0 for every project, which

@@ -28,6 +28,8 @@ export interface Project {
   phoneScreens?: [PhoneScreen, PhoneScreen, PhoneScreen];
   tech: string[];
   liveUrl: string | null;
+  /** App store listing, e.g. Google Play. Only set once the listing is public. */
+  storeUrl?: string;
   githubUrl: string | null;
   /** Background wash behind the screenshot on the work card. */
   tone: Tone;

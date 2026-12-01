@@ -34,7 +34,7 @@ export function Work() {
           accent="work"
           /* Not "open-sourced" any more: client work ships without a public
              repo, which is exactly why githubUrl is nullable. */
-          description="A few things I've built end to end — interface, API and infrastructure. Each one shipped and deployed, from production apps to one now in closed testing."
+          description="A few things I've built end to end — interface, API and infrastructure. Each one shipped and deployed, from apps live on Google Play to one now in closed testing."
         />
 
         <Stagger
@@ -112,11 +112,30 @@ export function Work() {
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          Live demo
+                          {/* Every liveUrl is a real site (a client's site or
+                              an app's marketing page), not a throwaway demo. */}
+                          Website
                           <ArrowUpRight className="transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
                           <span className="sr-only">
                             {" "}
                             for {project.title} (opens in a new tab)
+                          </span>
+                        </Link>
+                      </Button>
+                    )}
+
+                    {project.storeUrl && (
+                      <Button asChild size="sm" variant="outline">
+                        <Link
+                          href={project.storeUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Google Play
+                          <ArrowUpRight />
+                          <span className="sr-only">
+                            {" "}
+                            listing for {project.title} (opens in a new tab)
                           </span>
                         </Link>
                       </Button>

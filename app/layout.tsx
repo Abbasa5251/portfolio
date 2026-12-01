@@ -28,7 +28,10 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const title = `${site.name} — ${site.role}`;
+/* Not `site.role`: "Content Creator" is a phrase nobody hiring searches for,
+   and the title is the strongest on-page ranking signal. 54 chars, so Google
+   shows it whole. The visible role in the header is unchanged. */
+const title = `${site.name} — Freelance Full-Stack Developer, Pune`;
 /** 152 chars — Google truncates search snippets around 160, so this lands whole.
     Leads with "freelance" and the location because those are the two words a
     hiring query carries that the old copy left out. */

@@ -23,11 +23,12 @@ export const projects: Project[] = [
     id: 5,
     title: "Purrse",
     category: "Mobile App",
-    status: "Closed testing",
+    status: "Live on Google Play",
     description:
-      "A cat-themed expense tracker for cash, UPI and cards. Local-first, works offline and syncs securely. Now in closed testing on Google Play.",
+      "A cat-themed expense tracker for cash, UPI and cards. Local-first, works offline and syncs securely. Now live on Google Play.",
     tech: ["React Native", "Expo", "TypeScript", "Supabase", "Zustand"],
     liveUrl: "https://purrse.in/",
+    storeUrl: "https://play.google.com/store/apps/details?id=com.purrse.app",
     githubUrl: null,
     image: "",
     phoneScreens: [
@@ -36,6 +37,27 @@ export const projects: Project[] = [
       { src: "/purrse-stats.webp", label: "Stats" },
     ],
     tone: "peach",
+    featured: true,
+  },
+  {
+    id: 6,
+    title: "Hourline",
+    category: "Mobile App",
+    status: "Closed testing",
+    description:
+      "A world clock and time zone converter that gets daylight saving right. Ships its own tz rules, works offline, no tracking. Open source.",
+    tech: ["React Native", "Expo", "TypeScript", "Luxon"],
+    /* No storeUrl yet: the Play listing 404s for anyone outside the tester
+       group until Hourline leaves closed testing. Add it then. */
+    liveUrl: "https://hourline.adevtutorials.in/",
+    githubUrl: "https://github.com/Abbasa5251/hourline",
+    image: "",
+    phoneScreens: [
+      { src: "/hourline-time-travel.webp", label: "Time Travel" },
+      { src: "/hourline-home.webp", label: "World Clock" },
+      { src: "/hourline-compare.webp", label: "Compare" },
+    ],
+    tone: "butter",
     featured: true,
   },
   {
@@ -48,7 +70,7 @@ export const projects: Project[] = [
     liveUrl: "https://klassictilesadhesives.com/",
     githubUrl: null,
     image: "/klassictileadhesives.webp",
-    tone: "butter",
+    tone: "blush",
     featured: true,
   },
   {
@@ -74,7 +96,7 @@ export const projects: Project[] = [
     liveUrl: "",
     githubUrl: "https://github.com/Abbasa5251/adev-devsearch",
     image: "/devsearch.webp",
-    tone: "blush",
+    tone: "mint",
     featured: true,
   },
   {
